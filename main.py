@@ -7,8 +7,14 @@ from ledger.processor import EventProcessor
 from api.client import LedgerClient
 from models import Event
 
+try:  # optional: load LEDGER_API_KEY from a local .env file
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 BASE_URL = "https://hiring-arena.twocc.in/ledger" # Assuming this from the spec
-API_KEY = os.environ.get("LEDGER_API_KEY", "ak_xYzqXdNBfx7P3No4LYXCjdNlaTD113L_")
+API_KEY = os.environ.get("LEDGER_API_KEY", "")
 MODE = "practice"
 
 def run_ledger(engine, processor, client, start_offset):
@@ -88,6 +94,8 @@ def run_ledger(engine, processor, client, start_offset):
         return last_offset
 
 def main():
+    if not API_KEY:
+        sys.exit("LEDGER_API_KEY is not set. Copy .env.example to .env and add your key, or export it.")
     engine = LedgerEngine()
     processor = EventProcessor(engine)
     client = LedgerClient(BASE_URL, API_KEY, MODE)

@@ -28,7 +28,7 @@ tests/               unit tests for the engine and processor
 ## Run the tests
 
 ```bash
-pip install requests pytest
+pip install -r requirements.txt pytest
 python -m pytest tests -q        # 7 tests
 ```
 
@@ -37,11 +37,11 @@ release. They run offline.
 
 ## Run against the API
 
-`main.py` connects to the assignment's ledger service and needs an API key issued by that platform, read from the
-`LEDGER_API_KEY` environment variable.
+`main.py` connects to the assignment's ledger service and needs an API key issued by that platform. It reads
+`LEDGER_API_KEY` from the environment or from a local `.env` file, and exits with a message if the key is missing.
 
 ```bash
-export LEDGER_API_KEY=...        # Windows PowerShell: $env:LEDGER_API_KEY = "..."
+cp .env.example .env             # then set LEDGER_API_KEY
 python main.py
 ```
 
